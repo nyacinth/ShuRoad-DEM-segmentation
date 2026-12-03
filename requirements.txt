@@ -1,0 +1,9 @@
+# Python 3.10; core versions match the verified inference environment.
+# Headless OpenCV keeps the same 4.11 engine without GUI system dependencies.
+# Install the matching torch/torchvision CUDA wheels separately; see README.md.
+numpy==1.26.4
+rasterio==1.4.4
+opencv-python-headless==4.11.0.86
+scikit-image==0.25.2
+tqdm==4.65.2
+segmentation-models-pytorch==0.5.0

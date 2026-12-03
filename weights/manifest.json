@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "description": "Historical no-channel-reordering checkpoints; compatible with the shared inference path of both training variants.",
+  "dataset": "ShuRoad-DEM",
+  "dataset_doi": "10.57967/hf/10867",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "training_channel_reorder": false,
+  "test_augmentation": false,
+  "test_threshold": 0.5,
+  "test_samples": 276,
+  "mean_test_iou_percent": 61.80085224501969,
+  "sample_sd_test_iou_percentage_points": 1.3914998829933911,
+  "checkpoints": [
+    {
+      "file": "seed42_best.pth",
+      "seed": 42,
+      "size_bytes": 878305704,
+      "sha256": "b279be43aa8e32b945fa5e8035be50056e0e93cd7d8c79bf0595e36cc0b63896",
+      "model": "SAM2 Hiera-Large + FPN + HS8 + full adapter",
+      "training_channel_reorder": false,
+      "training_experiment": "8-2",
+      "checkpoint_selection": "Maximum validation-set global pixel IoU",
+      "best_epoch": 60,
+      "validation_iou_percent": 63.24163966841323,
+      "test_iou_percent": 61.37460957776872,
+      "format": "Full model state_dict including frozen backbone and persistent buffers",
+      "license": "Apache-2.0",
+      "download_url": "https://github.com/nyacinth/ShuRoad-DEM-segmentation/releases/download/v1.0.0/seed42_best.pth"
+    },
+    {
+      "file": "seed43_best.pth",
+      "seed": 43,
+      "size_bytes": 878305704,
+      "sha256": "9f147d257458d74969377e4c11b25ef8a6a1310318ce4aa5cffcb68fff9e13b4",
+      "model": "SAM2 Hiera-Large + FPN + HS8 + full adapter",
+      "training_channel_reorder": false,
+      "training_experiment": "8-2",
+      "checkpoint_selection": "Maximum validation-set global pixel IoU",
+      "best_epoch": 72,
+      "validation_iou_percent": 63.736076055340426,
+      "test_iou_percent": 60.6723291340058,
+      "format": "Full model state_dict including frozen backbone and persistent buffers",
+      "license": "Apache-2.0",
+      "download_url": "https://github.com/nyacinth/ShuRoad-DEM-segmentation/releases/download/v1.0.0/seed43_best.pth"
+    },
+    {
+      "file": "seed44_best.pth",
+      "seed": 44,
+      "size_bytes": 878305704,
+      "sha256": "733feb32c83f49b5ba20fe423651f8ed8c2c817a6b5d76ac3b41d475a1a25cf2",
+      "model": "SAM2 Hiera-Large + FPN + HS8 + full adapter",
+      "training_channel_reorder": false,
+      "training_experiment": "8-2",
+      "checkpoint_selection": "Maximum validation-set global pixel IoU",
+      "best_epoch": 58,
+      "validation_iou_percent": 64.69766718396924,
+      "test_iou_percent": 63.355618023284556,
+      "format": "Full model state_dict including frozen backbone and persistent buffers",
+      "license": "Apache-2.0",
+      "download_url": "https://github.com/nyacinth/ShuRoad-DEM-segmentation/releases/download/v1.0.0/seed44_best.pth"
+    }
+  ],
+  "pretrained_checkpoint": {
+    "file": "sam2_hiera_large.pt",
+    "description": "Official SAM2 Hiera-Large base checkpoint used to initialize new training",
+    "source_url": "https://dl.fbaipublicfiles.com/segment_anything_2/072824/sam2_hiera_large.pt",
+    "size_bytes": 897952466,
+    "sha256": "7442e4e9b732a508f80e141e7c2913437a3610ee0c77381a66658c3a445df87b",
+    "license": "Apache-2.0",
+    "license_file": "../LICENSE-SAM2",
+    "upstream_repository": "https://github.com/facebookresearch/sam2",
+    "download_url": "https://github.com/nyacinth/ShuRoad-DEM-segmentation/releases/download/v1.0.0/sam2_hiera_large.pt"
+  },
+  "license": "Apache-2.0",
+  "license_file": "../LICENSE"
+}

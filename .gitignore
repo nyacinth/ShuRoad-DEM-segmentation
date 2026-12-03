@@ -1,0 +1,27 @@
+# Model weights are published as GitHub Release assets.
+*.pt
+*.pth
+
+# Local datasets and run outputs.
+/data/
+/dataset/
+/ShuRoad-DEM-release/
+/runs/
+/results/
+*.tif
+*.tiff
+*.zip
+
+# Python caches, environments and local settings.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

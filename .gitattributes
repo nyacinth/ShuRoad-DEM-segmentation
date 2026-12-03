@@ -1,0 +1,5 @@
+# Keep release checksums stable across Windows and Linux checkouts.
+* text=auto eol=lf
+*.pt -text
+*.pth -text
+*.zip -text
