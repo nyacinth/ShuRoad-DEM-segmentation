@@ -21,25 +21,36 @@ JAS_reproducibility_20261203/
     manifest.json
 ```
 
-The repository contains source code, documentation, licenses and the weight manifest. The four model weight files are distributed as separate GitHub Release assets. Download the source and assets from the same release. `SHA256SUMS.txt` covers the repository files and the four downloaded weights, excluding the checksum list itself.
+The repository contains source code, documentation, licenses and the weight manifest. The four model weight files are distributed as separate ZIP assets in GitHub Releases. Download the source and assets from the same release. `SHA256SUMS.txt` covers the repository files and the four extracted weights, excluding the checksum list itself.
 
 ## Download and place the model weights
 
-Open [release v1.0.0](https://github.com/nyacinth/ShuRoad-DEM-segmentation/releases/tag/v1.0.0) and expand **Assets**, or use the direct links below. Download the following files and place them directly in the `weights/` directory beside `manifest.json`, keeping their filenames. For the official SAM2 base checkpoint, the Meta download link below provides the same file.
+Open [release v1.0.0](https://github.com/nyacinth/ShuRoad-DEM-segmentation/releases/tag/v1.0.0) and expand **Assets**, or use the direct links below. Download the four ZIP files and extract each one into the repository root, the directory containing `train.py`. Merge the extracted `weights/` directory with the existing one and preserve the filenames. For the official SAM2 base checkpoint, the Meta link provides the original `.pt` file directly; place that file in `weights/`.
 
-| File | Size (bytes) | Download source | Use |
+| Release ZIP | Weight size after extraction (bytes) | Download source | Use |
 |---|---:|---|---|
-| `sam2_hiera_large.pt` | 897,952,466 | [GitHub v1.0.0](https://github.com/nyacinth/ShuRoad-DEM-segmentation/releases/download/v1.0.0/sam2_hiera_large.pt) / [Meta official download](https://dl.fbaipublicfiles.com/segment_anything_2/072824/sam2_hiera_large.pt) | Initialize new training |
-| `seed42_best.pth` | 878,305,704 | [GitHub v1.0.0](https://github.com/nyacinth/ShuRoad-DEM-segmentation/releases/download/v1.0.0/seed42_best.pth) | Evaluate seed 42 |
-| `seed43_best.pth` | 878,305,704 | [GitHub v1.0.0](https://github.com/nyacinth/ShuRoad-DEM-segmentation/releases/download/v1.0.0/seed43_best.pth) | Evaluate seed 43 |
-| `seed44_best.pth` | 878,305,704 | [GitHub v1.0.0](https://github.com/nyacinth/ShuRoad-DEM-segmentation/releases/download/v1.0.0/seed44_best.pth) | Evaluate seed 44 |
+| `sam2_hiera_large.pt.zip` | 897,952,466 | [GitHub v1.0.0 ZIP](https://github.com/nyacinth/ShuRoad-DEM-segmentation/releases/download/v1.0.0/sam2_hiera_large.pt.zip) / [Meta original `.pt`](https://dl.fbaipublicfiles.com/segment_anything_2/072824/sam2_hiera_large.pt) | Initialize new training |
+| `seed42_best.pth.zip` | 878,305,704 | [GitHub v1.0.0 ZIP](https://github.com/nyacinth/ShuRoad-DEM-segmentation/releases/download/v1.0.0/seed42_best.pth.zip) | Evaluate seed 42 |
+| `seed43_best.pth.zip` | 878,305,704 | [GitHub v1.0.0 ZIP](https://github.com/nyacinth/ShuRoad-DEM-segmentation/releases/download/v1.0.0/seed43_best.pth.zip) | Evaluate seed 43 |
+| `seed44_best.pth.zip` | 878,305,704 | [GitHub v1.0.0 ZIP](https://github.com/nyacinth/ShuRoad-DEM-segmentation/releases/download/v1.0.0/seed44_best.pth.zip) | Evaluate seed 44 |
 
-After downloading all four weights, the directory should be:
+Each ZIP contains `LICENSE`, `LICENSE-SAM2` and one `weights/<checkpoint filename>` file. The licenses belong in the repository root; the extracted checkpoint belongs beside `weights/manifest.json`. For example, with the downloaded ZIPs in the repository root, run:
+
+```bash
+python -m zipfile -e sam2_hiera_large.pt.zip .
+python -m zipfile -e seed42_best.pth.zip .
+python -m zipfile -e seed43_best.pth.zip .
+python -m zipfile -e seed44_best.pth.zip .
+```
+
+After extracting all four archives, the directory should be:
 
 ```text
 JAS_reproducibility_20261203/
   train.py
   test.py
+  LICENSE
+  LICENSE-SAM2
   weights/
     manifest.json
     sam2_hiera_large.pt
@@ -48,7 +59,7 @@ JAS_reproducibility_20261203/
     seed44_best.pth
 ```
 
-The three trained checkpoints contain the frozen backbone, input and block adapters, FPN, segmentation head and persistent buffers. Training reads `weights/sam2_hiera_large.pt`; the default test command reads the three `seed*_best.pth` files. All four files total approximately 3.53 GB. The source ZIP downloaded from GitHub contains the repository files; obtain the weights separately from **Assets**.
+The three trained checkpoints contain the frozen backbone, input and block adapters, FPN, segmentation head and persistent buffers. Training reads `weights/sam2_hiera_large.pt`; the default test command reads the three `seed*_best.pth` files. The four extracted weights total approximately 3.53 GB. The source ZIP downloaded from GitHub contains the repository files; obtain the four weight ZIPs separately from **Assets**. Compressed archive sizes and SHA256 values are recorded in the `archive` fields of `weights/manifest.json`. The downloaded ZIPs can be removed after extraction and verification.
 
 ### SAM2 source and license
 
@@ -58,7 +69,7 @@ Meta releases SAM2 model checkpoints under [Apache License 2.0](https://github.c
 
 ### Verify the downloads
 
-After placing all four weights, run the checksum check from the repository root.
+After extracting all four weights, run the checksum check from the repository root. This checks the extracted `.pt` and `.pth` files together with the repository files.
 
 Linux:
 
@@ -205,7 +216,7 @@ The rounded test result is **61.80 +/- 1.39%**. The weights were selected by max
 
 ## Train with channel reordering
 
-Training initializes the frozen backbone from the official SAM2 Hiera-Large checkpoint and learns the input adapter, internal block adapters and FPN/head. Download the [SAM2 Hiera-Large checkpoint](https://dl.fbaipublicfiles.com/segment_anything_2/072824/sam2_hiera_large.pt) from Meta or the matching GitHub Release asset, and place it at `weights/sam2_hiera_large.pt`. The training script resolves this default path relative to its own location, including when launched from another working directory. Use `--pretrained` to select a different local path.
+Training initializes the frozen backbone from the official SAM2 Hiera-Large checkpoint and learns the input adapter, internal block adapters and FPN/head. Download the [original SAM2 Hiera-Large checkpoint](https://dl.fbaipublicfiles.com/segment_anything_2/072824/sam2_hiera_large.pt) from Meta and place it at `weights/sam2_hiera_large.pt`, or extract the GitHub Release asset `sam2_hiera_large.pt.zip` into the repository root. Both routes provide the same checkpoint at the required path. The training script resolves this default path relative to its own location, including when launched from another working directory. Use `--pretrained` to select a different local path.
 
 The base checkpoint has 897,952,466 bytes and SHA256:
 
@@ -253,7 +264,7 @@ When redistributing the code or weights, include the applicable license and reta
 
 先创建独立的 Python 3.10 环境，按上面的 GPU 或 CPU 安装步骤准备依赖，并运行 `pip check` 和导入检查。数据从公开的 Hugging Face 仓库下载：测试需要测试集 ZIP；训练需要全部七个训练 ZIP 和验证集 ZIP；配套的 documentation-and-code ZIP 提供数据清单。将所需 ZIP 全部解压到同一个父目录，保留 `ShuRoad-DEM-release/dataset/train`、`val`、`test` 下的 `HS8` 和 `Mask` 目录与原文件名。
 
-先下载本仓库代码，再从仓库的 **Releases → 对应版本 → Assets** 下载三个 `seed*_best.pth` 和 `sam2_hiera_large.pt`，统一放入代码根目录下的 `weights/`，与 `manifest.json` 同级。SAM2 基础权重也可通过上面的 Meta 官方链接下载。保持四个文件的原始名称，然后按上面的 SHA256 命令核验。代码与权重统一采用 Apache-2.0；SAM2 来源和上游许可证见 `LICENSE-SAM2`。把下面命令的数据路径替换为实际解压路径即可：
+先下载本仓库代码，再从仓库的 **Releases → 对应版本 → Assets** 下载 `seed42_best.pth.zip`、`seed43_best.pth.zip`、`seed44_best.pth.zip` 和 `sam2_hiera_large.pt.zip`。将四个 ZIP 分别解压到代码根目录，即 `train.py` 所在目录，合并已有的 `weights/` 文件夹。每个 ZIP 内含两个许可证和一个 `weights/<原权重文件名>`；解压后的四个 `.pth` / `.pt` 文件应与 `weights/manifest.json` 同级，两个许可证位于代码根目录。SAM2 基础权重也可通过上面的 Meta 官方链接直接下载 `.pt` 文件，再放入 `weights/`。保持原权重文件名，然后按上面的 SHA256 命令核验；压缩包大小及校验值见 manifest 中的 `archive` 字段。代码与权重统一采用 Apache-2.0；SAM2 来源和上游许可证见 `LICENSE-SAM2`。把下面命令的数据路径替换为实际解压路径即可：
 
 ```bash
 python test.py --data-root "D:/ShuRoad/ShuRoad-DEM-release"
@@ -268,10 +279,10 @@ python train.py --data-root "D:/ShuRoad/ShuRoad-DEM-release" --seeds 42 43 44 --
 
 ## Publishing a GitHub release
 
-1. Upload the repository files shown in **Included files** to the repository root. Include `.gitignore`, `.gitattributes` and `weights/manifest.json`. With Git, the supplied `.gitignore` excludes checkpoints, local data, caches and run outputs. With GitHub's web uploader, select only these repository files; upload the weights in the next step.
-2. Create a versioned GitHub Release from the uploaded code, for example `v1.0.0`. Attach each of the four weight files from `weights/` separately, preserving the filenames above. Also attach `LICENSE`, `LICENSE-SAM2` and `SHA256SUMS.txt` so the licenses and checksum list are available alongside the weights. GitHub generates the source archives from the release tag.
-3. Publish the Release after all assets have uploaded. Check that its source archive contains `weights/manifest.json` and that each of the four weight download links works. Cite the repository URL and release version in the manuscript's code availability statement.
+1. Upload the repository files shown in **Included files** to the repository root. Include `.gitignore`, `.gitattributes` and `weights/manifest.json`. With Git, the supplied `.gitignore` excludes checkpoints, ZIP archives, local data, caches and run outputs. With GitHub's web uploader, select only these repository files; upload the weight ZIPs in the next step.
+2. Create a versioned GitHub Release from the uploaded code, for example `v1.0.0`. Attach `sam2_hiera_large.pt.zip`, `seed42_best.pth.zip`, `seed43_best.pth.zip` and `seed44_best.pth.zip` separately. Each ZIP contains `LICENSE`, `LICENSE-SAM2` and its single `weights/<checkpoint filename>` member. Also attach `LICENSE`, `LICENSE-SAM2` and `SHA256SUMS.txt` separately so the licenses and checksum list are available alongside the ZIPs. GitHub generates the source archives from the release tag.
+3. Publish the Release after all assets have uploaded. Check that its source archive contains `weights/manifest.json`, that all four weight ZIP download links work, and that extracting them into the repository root places the original checkpoints in `weights/`. Cite the repository URL and release version in the manuscript's code availability statement.
 
-GitHub supports individual Release assets smaller than 2 GiB; each of these four weights fits that limit. Regular Git repository files have a 100 MiB limit. See [GitHub's large-file guidance](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github) and [Release limits](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases#storage-and-bandwidth-quotas).
+GitHub supports individual Release assets smaller than 2 GiB; each of these four weight ZIPs fits that limit. Regular Git repository files have a 100 MiB limit. See [GitHub's large-file guidance](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github) and [Release limits](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases#storage-and-bandwidth-quotas).
 
-上传时：代码和说明放在仓库根目录，四个权重逐个放入 **Releases 附件区**；同时附上 `LICENSE`、`LICENSE-SAM2` 和 `SHA256SUMS.txt`。使用网页上传代码时，只选择上方文件树中的小文件。代码 ZIP 解压后的内容可直接用于这一步。所有权重上传完成后再发布该版本，读者即可按本 README 下载并放入 `weights/`。
+上传时：代码和说明放在仓库根目录，四个权重 ZIP 逐个放入 **Releases 附件区**；每个 ZIP 内含 `LICENSE`、`LICENSE-SAM2` 和一个 `weights/<原权重文件名>`。附件区同时单独附上 `LICENSE`、`LICENSE-SAM2` 和 `SHA256SUMS.txt`。使用网页上传代码时，只选择上方文件树中的小文件。代码 ZIP 解压后的内容可直接用于这一步。所有附件上传完成后再发布该版本，读者将四个权重 ZIP 解压到代码根目录、合并 `weights/` 后即可按本 README 运行。

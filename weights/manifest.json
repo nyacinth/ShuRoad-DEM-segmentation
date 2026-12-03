@@ -29,7 +29,15 @@
       "test_iou_percent": 61.37460957776872,
       "format": "Full model state_dict including frozen backbone and persistent buffers",
       "license": "Apache-2.0",
-      "download_url": "https://github.com/nyacinth/ShuRoad-DEM-segmentation/releases/download/v1.0.0/seed42_best.pth"
+      "download_url": "https://github.com/nyacinth/ShuRoad-DEM-segmentation/releases/download/v1.0.0/seed42_best.pth.zip",
+      "archive": {
+        "file": "seed42_best.pth.zip",
+        "format": "zip",
+        "member": "weights/seed42_best.pth",
+        "size_bytes": 815786729,
+        "sha256": "b4af208983f3d90a387b52c0f8053fc682e7ed74099776f904055298c5485687",
+        "download_url": "https://github.com/nyacinth/ShuRoad-DEM-segmentation/releases/download/v1.0.0/seed42_best.pth.zip"
+      }
     },
     {
       "file": "seed43_best.pth",
@@ -45,7 +53,15 @@
       "test_iou_percent": 60.6723291340058,
       "format": "Full model state_dict including frozen backbone and persistent buffers",
       "license": "Apache-2.0",
-      "download_url": "https://github.com/nyacinth/ShuRoad-DEM-segmentation/releases/download/v1.0.0/seed43_best.pth"
+      "download_url": "https://github.com/nyacinth/ShuRoad-DEM-segmentation/releases/download/v1.0.0/seed43_best.pth.zip",
+      "archive": {
+        "file": "seed43_best.pth.zip",
+        "format": "zip",
+        "member": "weights/seed43_best.pth",
+        "size_bytes": 815787677,
+        "sha256": "a3c4829c2534f554e330b400850fb38221447fcd6b8806995000c80c82f4da46",
+        "download_url": "https://github.com/nyacinth/ShuRoad-DEM-segmentation/releases/download/v1.0.0/seed43_best.pth.zip"
+      }
     },
     {
       "file": "seed44_best.pth",
@@ -61,7 +77,15 @@
       "test_iou_percent": 63.355618023284556,
       "format": "Full model state_dict including frozen backbone and persistent buffers",
       "license": "Apache-2.0",
-      "download_url": "https://github.com/nyacinth/ShuRoad-DEM-segmentation/releases/download/v1.0.0/seed44_best.pth"
+      "download_url": "https://github.com/nyacinth/ShuRoad-DEM-segmentation/releases/download/v1.0.0/seed44_best.pth.zip",
+      "archive": {
+        "file": "seed44_best.pth.zip",
+        "format": "zip",
+        "member": "weights/seed44_best.pth",
+        "size_bytes": 815786100,
+        "sha256": "1f1b604336648469d910a51680f8d9a8f83b034b6624eb7f721746862d2bde0f",
+        "download_url": "https://github.com/nyacinth/ShuRoad-DEM-segmentation/releases/download/v1.0.0/seed44_best.pth.zip"
+      }
     }
   ],
   "pretrained_checkpoint": {
@@ -73,7 +97,15 @@
     "license": "Apache-2.0",
     "license_file": "../LICENSE-SAM2",
     "upstream_repository": "https://github.com/facebookresearch/sam2",
-    "download_url": "https://github.com/nyacinth/ShuRoad-DEM-segmentation/releases/download/v1.0.0/sam2_hiera_large.pt"
+    "download_url": "https://github.com/nyacinth/ShuRoad-DEM-segmentation/releases/download/v1.0.0/sam2_hiera_large.pt.zip",
+    "archive": {
+      "file": "sam2_hiera_large.pt.zip",
+      "format": "zip",
+      "member": "weights/sam2_hiera_large.pt",
+      "size_bytes": 834369949,
+      "sha256": "a28fc0a75e152dd2655fc332fa072148d839afe4bcfe502547dd7dfc53da1670",
+      "download_url": "https://github.com/nyacinth/ShuRoad-DEM-segmentation/releases/download/v1.0.0/sam2_hiera_large.pt.zip"
+    }
   },
   "license": "Apache-2.0",
   "license_file": "../LICENSE"
